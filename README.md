@@ -13,7 +13,8 @@ J3270 is a native macOS TN3270 terminal client for connecting to IBM mainframes.
 - TN3270 terminal display with 3270 keyboard actions and function keys.
 - Host, port, terminal model, and TLS connection settings.
 - Insert and overwrite modes, with a matching terminal cursor.
-- Mouse text selection with an outline that clears after copying (Command+C).
+- Rectangular mouse selection across the same columns on multiple rows; the outline clears after copying (Command+C).
+- Multi-row paste preserves destination columns and treats clipboard text as literal input, with protected-field and bounds checks.
 - Delete selected editable text while preserving protected fields and column alignment.
 - Undo up to 24 unsent local edits using Command+Z.
 - Independent terminal sessions via **Terminal → New Window**.
