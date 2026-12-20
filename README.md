@@ -17,7 +17,9 @@ The build targets **macOS 12 Monterey or later** on **Apple Silicon (arm64)**. I
 3. Open a new, empty member in ISPF Edit. Type `PASTE` in the **ISPF command field** and press Return.
 4. Review the inserted text and save the member when ready.
 
-Notes import supports plain ASCII code that fits within one visible ISPF editor screen. Tabs expand to eight-column stops. Last Cut in this workflow belongs to J3270 and is cleared after a successful paste. Regular **Command-V** still pastes from the macOS clipboard.
+A single `PASTE` can fill several ISPF screens. J3270 preserves indentation and blank lines, expands tabs to eight-column stops, and rejects any line wider than the member’s visible editable columns. Notes import supports plain ASCII text up to 64 KiB. Keep the member in Edit while the paste runs.
+
+J3270 enters the text into the editor buffer so you can review it before saving. If the host interrupts the paste, review the member before retrying because it may already contain some of the lines. Last Cut stays in the current J3270 window until the paste succeeds. **Command-V** uses the macOS clipboard.
 
 ## Terminal and editing features
 
