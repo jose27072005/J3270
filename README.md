@@ -17,7 +17,7 @@ The build targets **macOS 12 Monterey or later** on **Apple Silicon (arm64)**. I
 3. Open a new, empty member in ISPF Edit. Type `PASTE` in the **ISPF command field** and press Return.
 4. Review the inserted text and save the member when ready.
 
-A single `PASTE` can fill several ISPF screens. J3270 preserves indentation and blank lines, expands tabs to eight-column stops, and scrolls horizontally to enter text beyond the visible columns. It checks the reachable columns before inserting a note. Notes import supports plain ASCII text up to 64 KiB. Keep the member in Edit while the paste runs.
+A single `PASTE` can fill several ISPF screens. J3270 preserves indentation and blank lines, expands tabs to eight-column stops, and scrolls horizontally to enter text beyond the visible columns. It checks the reachable columns before inserting a note. Notes import supports plain ASCII text up to 64 KiB. Keep the member in Edit while the paste runs. J3270 returns to column 1 if you start from a horizontally scrolled view. It can reuse a single numbered row after checking the record is entirely blank.
 
 For an 80-byte member, columns 73–80 can hold sequence numbers under ISPF standard numbering. If those columns are reserved and your program needs to write text there, use `NUMBER OFF` in the empty member’s ISPF command field before entering `PASTE`. J3270 leaves the ISPF numbering setting under your control. [IBM ISPF number mode documentation](https://www.ibm.com/docs/en/zos/3.1.0?topic=statements-numberset-query-number-mode)
 
