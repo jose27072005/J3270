@@ -1,52 +1,47 @@
 # J3270
 
-J3270 is a native macOS TN3270 terminal client for connecting to IBM mainframes. This release is packaged as a standalone Apple Silicon app: the s3270 terminal backend and required libraries are bundled, so Homebrew is not needed at runtime.
+J3270 is a TN3270 terminal client for connecting to IBM mainframes from an Apple Silicon Mac. The installer bundles s3270 and its libraries, so you can run J3270 without installing Homebrew.
 
-## Download and install
+## Download and connect
 
-1. Download [J3270.dmg](./J3270.dmg).
-2. Open the disk image and drag **J3270** to **Applications**.
-3. Launch J3270, open **Configuration**, enter your mainframe host and port, choose TLS if your host requires it, and connect.
+1. Download [J3270.dmg](./J3270.dmg), open it, and drag **J3270** to **Applications**.
+2. Launch J3270 and click **Configure**. Enter the hostname and port from your mainframe administrator. Choose the terminal model and enable **Direct TLS / SSL** if your host requires it.
+3. Click **Connect** and sign in through the host’s terminal screen.
 
-## Features in this release
+The build targets **macOS 12 Monterey or later** on **Apple Silicon (arm64)**. It is ad-hoc signed and has no Apple notarization, so macOS may show a security prompt on first launch.
 
-- TN3270 terminal display with 3270 keyboard actions and function keys.
-- Host, port, terminal model, and TLS connection settings.
-- Insert and overwrite modes, with a matching terminal cursor.
-- Rectangular mouse selection across the same columns on multiple rows; the outline clears after copying (Command+C).
-- Multi-row paste preserves destination columns and treats clipboard text as literal input, with protected-field and bounds checks.
-- Delete selected editable text while preserving protected fields and column alignment.
-- Undo up to 24 unsent local edits using Command+Z.
-- Independent terminal sessions via **Terminal → New Window**.
-- X SYSTEM indicator and Esc keyboard reset within the existing connection.
-- Improved terminal rendering, backend timeout handling and disconnect recovery.
-- Optional row and column cursor guides for aligned editing.
-- Connect, disconnect, reconnect, and reconnect-with-confirmation actions.
-- A close confirmation that disconnects the current session when you choose to close.
-- Session disconnect when macOS goes to sleep.
-- Bundled s3270 backend and libraries; no Homebrew installation is required.
+## Import code from Apple Notes
 
-## Compatibility
+1. In J3270, choose **File → Import from Notes…**. Allow J3270 to access Notes if macOS prompts you.
+2. Select a note and click **Import**. J3270 holds the note in Last Cut for the current terminal window.
+3. Open a new, empty member in ISPF Edit. Type `PASTE` in the **ISPF command field** and press Return.
+4. Review the inserted text and save the member when ready.
 
-This build targets **macOS 12 Monterey or later** and **Apple Silicon (arm64)**. It has not been individually tested on every supported macOS release. It requires network access to a TN3270/TN3270E host and valid host-side access.
+Notes import supports plain ASCII code that fits within one visible ISPF editor screen. Tabs expand to eight-column stops. Last Cut in this workflow belongs to J3270 and is cleared after a successful paste. Regular **Command-V** still pastes from the macOS clipboard.
 
-This app is ad-hoc signed and is not notarized. macOS may show a first-launch security warning when opening an app downloaded from the internet.
+## Terminal and editing features
+
+| Feature | How to use it |
+| --- | --- |
+| 3270 keyboard | Use physical F1–F12 keys when macOS passes them to J3270. Shift with a function key sends PF13–PF24. The toolbar also provides PF1–PF24, PA1–PA3, SysReq, Clear, Erase, and Insert. Page Up and Page Down send PF7 and PF8. |
+| Insert and overwrite | Click **Insert** to switch modes. The cursor changes shape and the Insert button is outlined while insert mode is active. |
+| Cursor guides | Choose **Terminal → Cursor Guides** for faint horizontal and vertical lines that follow the terminal cursor. |
+| Selection and copy | Drag to select the same columns across one or more rows. One outline surrounds the selection. Press **Command-C** to copy and clear the outline. **Terminal → Copy Screen** is also available. |
+| Clipboard paste | Press **Command-V** or click **Paste**. Multi-row paste keeps the destination column aligned, sends clipboard text as literal characters, and checks editable fields before writing. |
+| Delete and undo | Use the Mac Delete key for backspace, or Forward Delete to remove the character at the cursor. Delete can also clear selected editable text while preserving protected fields. **Command-Z** can undo up to 24 unsent local edits. |
+| PDS member lists | Double-click a member name on a supported ISPF member list to open it in the list’s Edit, View, or Browse mode. |
+| Printing | Click **Print** to open the macOS print dialog with a text copy of the terminal screen. |
+
+## Sessions and recovery
+
+- **Terminal → New Window** opens an independent session, so you can connect and sign in with another account.
+- The **Terminal** menu provides **Connect**, **Disconnect**, **Reconnect**, and **Reconnect Ask…**. Use the last option when you want confirmation before reconnecting.
+- If **X SYSTEM** appears, press **Esc** or choose **Terminal → Reset Keyboard** to attempt a reset on the current connection. The host may still be processing a request.
+- Closing a connected window asks for confirmation before disconnecting. The name from **Configure** personalizes that prompt. J3270 also disconnects active sessions when macOS goes to sleep.
+- The status bar reports the connection, keyboard lock, cursor position, and screen size.
 
 ## J3270 and Mocha TN3270
 
-Both apps provide TN3270 access to IBM mainframes. J3270 is a lightweight, standalone alternative focused on Mac keyboard use and the interaction features listed above. Mocha TN3270 is a separate commercial Mac product with additional features such as multiple screen sizes, user-defined function keys, printing, and IND$FILE file transfer. Feature availability and licensing for Mocha depend on its edition.
+Both are macOS TN3270 clients for IBM mainframe access. J3270 combines an Apple Notes workflow with rectangular selection, local undo, and a bundled terminal engine. Mocha TN3270 is a separate commercial app whose published features include custom function keys, screen hardcopy, and IND$FILE transfer. MochaSoft also offers a Lite edition. [Mocha TN3270 on the Mac App Store](https://apps.apple.com/us/app/mocha-tn3270/id868791361?mt=12)
 
-| | J3270 (this release) | Mocha TN3270 for Mac |
-|---|---|---|
-| Mainframe access | TN3270 terminal client | TN3270 terminal client |
-| Distribution | Standalone DMG; backend libraries bundled | Commercial app, with a Lite edition |
-| Editing aids | Insert/overwrite cursor, text selection, optional cursor guides | See MochaSoft's current feature list |
-| Additional capabilities | Connect/reconnect controls, copy/paste, sleep disconnect | Multiple screen sizes, user-defined function keys, printing, IND$FILE |
-| Minimum macOS for this build | macOS 12 Monterey | Check MochaSoft for current requirements |
-
-The Mocha TN3270 feature summary is based on its [Mac App Store listing](https://apps.apple.com/us/app/mocha-tn3270/id868791361?mt=12). J3270 is an independent project and is not affiliated with MochaSoft.
-
-## Notes
-
-- This repository distributes the app installer. No source-code license is granted by this README.
-- Your mainframe administrator can provide the required host, port, TLS, and access settings.
+This repository distributes the J3270 installer. J3270 is an independent project.
