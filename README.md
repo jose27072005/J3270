@@ -1,6 +1,6 @@
 # J3270
 
-J3270 is a TN3270 terminal client for connecting to IBM mainframes from an Apple Silicon Mac. The installer bundles s3270 and its libraries, so you can run J3270 without installing Homebrew.
+J3270 is a free TN3270 terminal client for connecting to IBM mainframes from an Apple Silicon Mac. The installer bundles s3270 and its libraries, so you can run J3270 without installing Homebrew.
 
 ## Download and connect
 
@@ -9,6 +9,14 @@ J3270 is a TN3270 terminal client for connecting to IBM mainframes from an Apple
 3. Click **Connect** and sign in through the host’s terminal screen.
 
 The build targets **macOS 12 Monterey or later** on **Apple Silicon (arm64)**. It is ad-hoc signed and has no Apple notarization, so macOS may show a security prompt on first launch.
+
+## Keyboard mapping
+
+Open **Keyboard → Keyboard Mapping…** for a resizable visual keyboard. Switch between the Standard, Shift, Fn, Control, and Option views, and turn on **Show defaults** to see the original bindings.
+
+- Select a key or click **Record Shortcut**, choose a **3270 Action**, then click **Assign**. For example, map **Control-L** to **Clear**. J3270 saves custom mappings across launches. Standard typing keys and macOS Command shortcuts are reserved.
+- Use **Restore Key** to remove a selected override, or **Restore Defaults** to reset custom mappings.
+- Enable **Hold Control for Insert** to use Insert temporarily. Hold either Control key for 0.4 seconds, then type while holding it. Releasing Control restores the previous mode. Press a Control shortcut before the hold activates to use the shortcut. The setting is off by default.
 
 ## Import code from Apple Notes
 
@@ -29,6 +37,7 @@ J3270 enters the text into the editor buffer so you can review it before saving.
 | --- | --- |
 | 3270 keyboard | Use physical F1–F12 keys when macOS passes them to J3270. Shift with a function key sends PF13–PF24. The toolbar also provides PF1–PF24, PA1–PA3, SysReq, Clear, Erase, and Insert. Page Up and Page Down send PF7 and PF8. |
 | Insert and overwrite | Click **Insert** to switch modes. The cursor changes shape and the Insert button is outlined while insert mode is active. |
+| CICS autoskip | When typing fills a field and the next field is marked ASKIP, the cursor advances to the next input field. |
 | Cursor guides | Choose **Terminal → Cursor Guides** for faint horizontal and vertical lines that follow the terminal cursor. |
 | Selection and copy | Drag to select the same columns across one or more rows. One outline surrounds the selection. Press **Command-C** to copy and clear the outline. **Terminal → Copy Screen** is also available. |
 | Clipboard paste | Press **Command-V** or click **Paste**. Multi-row paste keeps the destination column aligned, sends clipboard text as literal characters, and checks editable fields before writing. |
@@ -40,7 +49,7 @@ J3270 enters the text into the editor buffer so you can review it before saving.
 
 - **Terminal → New Window** opens an independent session, so you can connect and sign in with another account.
 - The **Terminal** menu provides **Connect**, **Disconnect**, **Reconnect**, and **Reconnect Ask…**. Use the last option when you want confirmation before reconnecting.
-- If **X SYSTEM** appears, press **Esc** or choose **Terminal → Reset Keyboard** to attempt a reset on the current connection. The host may still be processing a request.
+- If **X SYSTEM** appears, press **Esc** with the default mapping or choose **Terminal → Reset Keyboard** to attempt a reset on the current connection. The host may still be processing a request.
 - Closing a connected window asks for confirmation before disconnecting. The name from **Configure** personalizes that prompt. J3270 also disconnects active sessions when macOS goes to sleep.
 - The status bar reports the connection, keyboard lock, cursor position, and screen size.
 
