@@ -1,8 +1,15 @@
 # J3270
 
-J3270 is a free TN3270 terminal client for connecting to IBM mainframes from an Apple Silicon Mac. The installer bundles s3270 and its libraries, so you can run J3270 without installing Homebrew.
+J3270 is a free TN3270 terminal emulator for connecting to IBM mainframes from Windows and macOS.
 
-## Download and connect
+| Platform | Download | Setup |
+| --- | --- | --- |
+| Windows x64 | [J3270.exe](./J3270.exe) | [Windows guide](./README-Windows.md) |
+| macOS 12+ on Apple Silicon | [J3270.dmg](./J3270.dmg) | [macOS setup](#download-and-connect-on-macos) |
+
+## Download and connect on macOS
+
+The macOS installer bundles s3270 and its libraries and runs without Homebrew.
 
 1. Download [J3270.dmg](./J3270.dmg), open it, and drag **J3270** to **Applications**.
 2. Launch J3270 and click **Configure**. Enter the hostname and port from your mainframe administrator. Choose the terminal model and enable **Direct TLS / SSL** if your host requires it.
