@@ -12,6 +12,12 @@ J3270 is a free TN3270 terminal emulator for connecting to IBM mainframes. The W
 
 Open **Keyboard → Keyboard Mapping** to view the emulator’s keyboard layout and configure bindings. **Hold Control for Insert** gives you a way to use Insert mode temporarily while holding Control.
 
+## Select text with the keyboard
+
+Hold **Shift** and press any arrow key to extend the same rectangular selection you get by dragging with the mouse. Selection starts at the terminal cursor or extends an existing mouse selection. Reverse direction to shrink the selection. Returning to the starting cell clears the outline.
+
+Press **Ctrl+C** to copy the selected text. The outline clears after copying. The default bindings are listed in the **Shift** layer of **Keyboard → Keyboard Mapping**.
+
 ## Import a note
 
 Windows provides **Import from Text File** and **Import from Clipboard**. To use Apple Notes, choose **Open iCloud Notes in Browser**, copy the note’s text, then return to J3270 and choose **Import from Clipboard**. In ISPF Edit, enter `PASTE` in the command field to use the imported text, then review the member before saving.
@@ -20,4 +26,4 @@ Windows provides **Import from Text File** and **Import from Clipboard**. To use
 
 SHA-256 for this Windows build
 
-`413b9c3256669ee86f14afb3874081555e4e0d6c548a30cdf6376c6a1f090c5a`
+`9d490aa949665c44b18d4ae49c75dbb2ef7a91c54ab31e5d5264520ff1b8b1db`
