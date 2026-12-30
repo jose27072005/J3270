@@ -23,7 +23,7 @@ Open **Keyboard → Keyboard Mapping…** for a resizable visual keyboard. Switc
 
 - Select a key or click **Record Shortcut**, choose a **3270 Action**, then click **Assign**. For example, map **Control-L** to **Clear**. J3270 saves custom mappings across launches. Standard typing keys and macOS Command shortcuts are reserved.
 - Use **Restore Key** to remove a selected override, or **Restore Defaults** to reset custom mappings.
-- Enable **Hold for Insert** and choose a **Hold key**. Control is the default. You can also choose Shift, Option, Keypad Clear, or F1–F12. Hold the selected key for 0.4 seconds, then type while holding it. Release the key to restore the previous mode. Modifier shortcuts pressed before the hold activates work as usual. The feature is off by default.
+- Enable **Hold for Insert** and choose a **Hold key**. Control is the default. You can also choose Shift, Option, Keypad Clear, or F1–F12. Hold the selected key for 0.1 seconds, then type while holding it. Release the key to restore the previous mode. Modifier shortcuts pressed before the hold activates work as usual. The feature is off by default.
 - J3270 asks before replacing a shortcut’s existing action. If you reserve an assigned key for Hold for Insert, its previous action returns when you move or disable the hold binding.
 
 ## Select text with the keyboard on macOS
