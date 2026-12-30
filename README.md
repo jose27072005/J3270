@@ -25,6 +25,12 @@ Open **Keyboard → Keyboard Mapping…** for a resizable visual keyboard. Switc
 - Use **Restore Key** to remove a selected override, or **Restore Defaults** to reset custom mappings.
 - Enable **Hold Control for Insert** to use Insert temporarily. Hold either Control key for 0.4 seconds, then type while holding it. Releasing Control restores the previous mode. Press a Control shortcut before the hold activates to use the shortcut. The setting is off by default.
 
+## Select text with the keyboard on macOS
+
+Hold **Shift** and press **Left**, **Right**, **Up**, or **Down** to extend a rectangular selection from the terminal cursor. If you already selected text with the mouse, the arrow keys extend that selection. Reverse direction to shrink it, or return to the starting cell to clear the outline. Press **Command-C** to copy the selected text.
+
+The four selection actions appear in the **Shift** layer of **Keyboard → Keyboard Mapping…**.
+
 ## Import code from Apple Notes
 
 1. In J3270, choose **File → Import from Notes…**. Allow J3270 to access Notes if macOS prompts you.
@@ -46,7 +52,7 @@ J3270 enters the text into the editor buffer so you can review it before saving.
 | Insert and overwrite | Click **Insert** to switch modes. The cursor changes shape and the Insert button is outlined while insert mode is active. |
 | CICS autoskip | When typing fills a field and the next field is marked ASKIP, the cursor advances to the next input field. |
 | Cursor guides | Choose **Terminal → Cursor Guides** for faint horizontal and vertical lines that follow the terminal cursor. |
-| Selection and copy | Drag to select the same columns across one or more rows. One outline surrounds the selection. Press **Command-C** to copy and clear the outline. **Terminal → Copy Screen** is also available. |
+| Selection and copy | Drag with the mouse or use **Shift + arrow keys** to select the same columns across one or more rows. Press **Command-C** to copy and clear the outline. **Terminal → Copy Screen** is also available. |
 | Clipboard paste | Press **Command-V** or click **Paste**. Multi-row paste keeps the destination column aligned, sends clipboard text as literal characters, and checks editable fields before writing. |
 | Delete and undo | Use the Mac Delete key for backspace, or Forward Delete to remove the character at the cursor. Delete can also clear selected editable text while preserving protected fields. **Command-Z** can undo up to 24 unsent local edits. |
 | PDS member lists | Double-click a member name on a supported ISPF member list to open it in the list’s Edit, View, or Browse mode. |
