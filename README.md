@@ -19,7 +19,7 @@ The build targets **macOS 12 Monterey or later** on **Apple Silicon (arm64)**. I
 
 ## Keyboard mapping
 
-Open **Keyboard → Keyboard Mapping…** for a resizable visual keyboard. Switch between the Standard, Shift, Fn, Control, and Option views, and turn on **Show defaults** to see the original bindings.
+Open **Keyboard → Keyboard Mapping…** for a resizable visual keyboard. The mapping window closes when you close the last terminal window. It stays open if another terminal remains open or you cancel the close. Switch between the Standard, Shift, Fn, Control, and Option views, and turn on **Show defaults** to see the original bindings.
 
 - Select a key or click **Record Shortcut**, choose a **3270 Action**, then click **Assign**. For example, map **Control-L** to **Clear**. J3270 saves custom mappings across launches. Standard typing keys and macOS Command shortcuts are reserved.
 - Use **Restore Key** to remove a selected override, or **Restore Defaults** to reset custom mappings.
