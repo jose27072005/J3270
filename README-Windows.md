@@ -10,7 +10,11 @@ J3270 is a free TN3270 terminal emulator for connecting to IBM mainframes. The W
 
 ## Keyboard mapping
 
-Open **Keyboard → Keyboard Mapping** to view the emulator’s keyboard layout and configure bindings. **Hold Control for Insert** gives you a way to use Insert mode temporarily while holding Control.
+Open **Keyboard → Keyboard Mapping** to view the emulator’s keyboard layout and configure bindings.
+
+- Enable **Hold for Insert**, then choose a **Hold key**. Control is the default. Hold the selected key for **0.1 seconds (100 ms)** to enter Insert mode, and release it to restore the previous mode. Modifier shortcuts pressed before the hold activates work as usual.
+- When you assign a shortcut that already has an action, J3270 asks whether to replace that action. Choose **Replace** to use the new action, or **Cancel** to keep the existing assignment. Each exact key combination has one active action.
+- If you choose an assigned plain key for **Hold for Insert**, its previous action is suspended while the key is reserved. Changing the hold key or turning the feature off restores the previous action. To reassign the reserved key directly, change the hold key or disable **Hold for Insert** first.
 
 **Keyboard Mapping** closes automatically when the last terminal window closes. It stays open if another terminal window remains or if you cancel a close. You can open it again from a new terminal window.
 
