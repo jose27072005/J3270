@@ -1,6 +1,8 @@
-# J3270
+# J3270 — Free TN3270 Emulator for macOS and Windows
 
-J3270 is a free TN3270 terminal emulator for connecting to IBM mainframes from Windows and macOS.
+J3270 is a free standalone TN3270 terminal emulator for connecting to IBM mainframes and working in TSO, ISPF, and CICS. It runs on Apple Silicon Macs and Windows x64 PCs.
+
+[Visit the J3270 download page](https://jose27072005.github.io/J3270/).
 
 | Platform | Download | Setup |
 | --- | --- | --- |
