@@ -12,11 +12,19 @@ J3270 is a free TN3270 terminal emulator for connecting to IBM mainframes. The W
 
 Open **Keyboard → Keyboard Mapping** to view the emulator’s keyboard layout and configure bindings. **Hold Control for Insert** gives you a way to use Insert mode temporarily while holding Control.
 
+**Keyboard Mapping** closes automatically when the last terminal window closes. It stays open if another terminal window remains or if you cancel a close. You can open it again from a new terminal window.
+
 ## Select text with the keyboard
 
 Hold **Shift** and press any arrow key to extend the same rectangular selection you get by dragging with the mouse. Selection starts at the terminal cursor or extends an existing mouse selection. Reverse direction to shrink the selection. Returning to the starting cell clears the outline.
 
 Press **Ctrl+C** to copy the selected text. The outline clears after copying. The default bindings are listed in the **Shift** layer of **Keyboard → Keyboard Mapping**.
+
+## Sticky
+
+Right-click in the terminal to see **Copy**, **Paste**, and **Stick It**. **Copy** is available when text is selected, and **Paste** is available when the Windows clipboard contains text.
+
+Choose **Stick It** to open a small **Sticky** window near the terminal. It starts with your selected text, or opens blank if you have no selection. Edit it directly, drag its title bar to move it independently of the terminal, or resize and close it like a regular window. You can open more than one Sticky. Each closes with its terminal window.
 
 ## Import a note
 
@@ -26,4 +34,4 @@ Windows provides **Import from Text File** and **Import from Clipboard**. To use
 
 SHA-256 for this Windows build
 
-`9d490aa949665c44b18d4ae49c75dbb2ef7a91c54ab31e5d5264520ff1b8b1db`
+`18677883ecd582e037ada980e892d57470b3c429bce8af7169d0df7203469829`
