@@ -32,6 +32,12 @@ Hold **Shift** and press **Left**, **Right**, **Up**, or **Down** to extend a re
 
 The four selection actions appear in the **Shift** layer of **Keyboard → Keyboard Mapping…**.
 
+## Sticky on macOS
+
+Right-click the terminal to open **Copy**, **Paste**, and **Stick It**. **Copy** is available when text is selected. **Paste** is available when the macOS clipboard contains text and pastes at the terminal cursor.
+
+Choose **Stick It** to open a small **Sticky** window near the right side of the terminal. It starts with the selected text, or opens blank when there is no selection. Edit the text directly, drag the title bar to move the Sticky independently of the terminal, or resize and close it normally. Stickies stay available until you close them or their terminal window.
+
 ## Import code from Apple Notes
 
 1. In J3270, choose **File → Import from Notes…**. Allow J3270 to access Notes if macOS prompts you.
